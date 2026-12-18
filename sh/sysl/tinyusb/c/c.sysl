@@ -43,7 +43,7 @@ extern "tud_cdc_n_get_line_state" cdc_line_state(itf: u8) -> u8
 extern "tud_cdc_n_available" cdc_available(itf: u8) -> u32
 extern "tud_cdc_n_read" cdc_read(itf: u8, buffer: *u8, size: u32) -> u32
 extern "tud_cdc_n_read_flush" cdc_read_flush(itf: u8)
-extern "tud_cdc_n_write" cdc_write(itf: u8, buffer: *u8, size: u32) -> u32
+extern "tud_cdc_n_write" cdc_write(itf: u8, buffer: *const u8, size: u32) -> u32
 extern "tud_cdc_n_write_flush" cdc_write_flush(itf: u8) -> u32
 extern "tud_cdc_n_write_available" cdc_write_available(itf: u8) -> u32
 #endif

@@ -4,7 +4,7 @@ module sh.sysl.tinyusb
 import sh.sysl.tinyusb.c
 import sh.sysl.tinyusb.descriptors
 import sh.sysl.tinyusb.sim
-import sysl.slices.as_ptr
+import sysl.slices.{as_ptr, as_mut_ptr}
 
 // The tests play a host against the simulated controller of the `sim` port, so every byte asserted is
 // what TinyUSB's own device stack answers. The expected values are not read back from the binding:
@@ -33,7 +33,7 @@ device_descriptor_answer()
 configuration_descriptor_answer()
     boot()
     var want: [512]u8 = [0; 512]
-    val total = usize(c.reference_configuration(as_ptr(want[..]), BULK_PACKET))
+    val total = usize(c.reference_configuration(as_mut_ptr(want[..]), BULK_PACKET))
     assert_eq(total, 9 + 66 * PORTS + (if HAS_DISK then 23usize else 0usize))
     var got: [512]u8 = [0; 512]
     val n = fetch(got[..], 2, 0, 512)

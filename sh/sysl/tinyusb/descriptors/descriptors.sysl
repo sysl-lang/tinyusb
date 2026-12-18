@@ -133,8 +133,8 @@ struct Set
     device: []const u8
     configuration: []const u8
 
-private var custom_device: *u8 = null
-private var custom_configuration: *u8 = null
+private var custom_device: *const u8 = null
+private var custom_configuration: *const u8 = null
 
 // Use `set` in place of the defaults from now on.
 use(set: Set)
@@ -147,10 +147,10 @@ use_defaults()
     custom_configuration = null
 
 @export("tud_descriptor_device_cb")
-private device_cb() -> *u8 = if custom_device == null then as_ptr(device[..]) else custom_device
+private device_cb() -> *const u8 = if custom_device == null then as_ptr(device[..]) else custom_device
 
 @export("tud_descriptor_configuration_cb")
-private configuration_cb(index: u8) -> *u8
+private configuration_cb(index: u8) -> *const u8
     if custom_configuration == null then as_ptr(configuration[..]) else custom_configuration
 
 // A string descriptor is a length-and-type word and then UTF-16: TinyUSB reads it before the next
@@ -183,5 +183,5 @@ string_descriptor(index: u8) -> int
 string_word(i: usize) -> u16 = string_buffer[i]
 
 @export("tud_descriptor_string_cb")
-private string_cb(index: u8, langid: u16) -> *u16
+private string_cb(index: u8, langid: u16) -> *const u16
     if string_descriptor(index) < 0 then null else as_ptr(string_buffer[..])

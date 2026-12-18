@@ -115,7 +115,7 @@ private write10_cb(lun: u8, lba: u32, offset: u32, buffer: *u8, size: u32) -> i3
 
 // Read10 and Write10 have their own callbacks; any other command is one this module does not know.
 @export("tud_msc_scsi_cb")
-private scsi_cb(lun: u8, command: *u8, buffer: *u8, size: u16) -> i32
+private scsi_cb(lun: u8, command: *const u8, buffer: *u8, size: u16) -> i32
     set_sense(lun, SENSE_ILLEGAL_REQUEST, 0x20, 0x00)
     -1
 #endif

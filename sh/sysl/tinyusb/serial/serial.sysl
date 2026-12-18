@@ -2,7 +2,7 @@ module sh.sysl.tinyusb.serial
 @no_alloc
 
 import sh.sysl.tinyusb.c
-import sysl.slices.as_ptr
+import sysl.slices.{as_ptr, as_mut_ptr}
 
 // A CDC-ACM serial port, which the host sees as a virtual COM port.
 //
@@ -27,7 +27,7 @@ impl Serial
 
     // Take up to `out.len` bytes that have arrived; the number taken.
     read(self, out: []u8) -> usize
-        usize(c.cdc_read(self.port, as_ptr(out), u32(out.len)))
+        usize(c.cdc_read(self.port, as_mut_ptr(out), u32(out.len)))
 
     // Throw away what has arrived and not been read.
     discard(self) = c.cdc_read_flush(self.port)

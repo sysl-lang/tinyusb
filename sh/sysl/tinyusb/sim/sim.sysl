@@ -1,6 +1,6 @@
 module sh.sysl.tinyusb.sim
 
-import sysl.slices.as_ptr
+import sysl.slices.{as_ptr, as_mut_ptr}
 
 // The simulated bus of the `sim` port: a host a test plays against the device stack.
 //
@@ -11,10 +11,10 @@ import sysl.slices.as_ptr
 #if feature_sim
 extern "sim_dcd_reset" c_reset()
 extern "sim_dcd_bus_reset" c_bus_reset()
-extern "sim_dcd_setup" c_setup(packet: *u8)
+extern "sim_dcd_setup" c_setup(packet: *const u8)
 extern "sim_dcd_in_pending" c_in_pending(ep: u8) -> i32
 extern "sim_dcd_in_take" c_in_take(ep: u8, out: *u8, capacity: u16) -> i32
-extern "sim_dcd_out_give" c_out_give(ep: u8, data: *u8, length: u16) -> i32
+extern "sim_dcd_out_give" c_out_give(ep: u8, data: *const u8, length: u16) -> i32
 extern "sim_dcd_is_open" c_is_open(ep: u8) -> bool
 extern "sim_dcd_is_stalled" c_is_stalled(ep: u8) -> bool
 extern "sim_dcd_address" c_address() -> u8
@@ -43,7 +43,7 @@ pending(ep: u8) -> Option[usize]
 // Collect what the device queued on IN endpoint `ep` into `out`, completing the transfer; the number
 // of bytes copied, or None when nothing was queued.
 take(ep: u8, out: []u8) -> Option[usize]
-    val n = c_in_take(ep, as_ptr(out), u16(out.len))
+    val n = c_in_take(ep, as_mut_ptr(out), u16(out.len))
     if n < 0 then None else Some(usize(n))
 
 // Hand `data` to the device on OUT endpoint `ep`, as far as the transfer it queued takes it; the
